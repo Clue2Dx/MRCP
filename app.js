@@ -218,7 +218,7 @@ async function trashIds(ids){const withH=ids.filter(id=>A[id]).length;const ok=a
 async function purgeIds(ids){ids=ids.filter(id=>qMap[id]&&qMap[id].status==='archived');if(!ids.length)return;const withH=ids.filter(id=>A[id]).length;
  const ok=await dialog({title:t('purgeTitle'),body:`<p>${tf('purgeBody',{n:ids.length,h:withH})}</p>`,pin:true,danger:true,ok:t('purge')});if(!ok)return;
  try{const paths=[];ids.forEach(id=>{const q=qMap[id];if(q.question_img)paths.push(q.question_img);if(q.answer_img)paths.push(q.answer_img)});
-  for(let i=0;i<ids.length;i+=100){const c=ids.slice(i,i+100);await sb.from('attempts').delete().in('question_id',c);await sb.from('question_state').delete().in('question_id',c);const r=await sb.from('questions').delete().in('id',c);if(r.error)throw r.error}
+  for(let i=0;i<ids.length;i+=100){const c=ids.slice(i,i+100);await sb.from('attempts').delete().in('question_id',c);await sb.from('question_state').delete().in('question_id',c);try{await sb.from('question_versions').delete().in('question_id',c)}catch(e){}const r=await sb.from('questions').delete().in('id',c);if(r.error)throw r.error}
   try{for(let i=0;i<paths.length;i+=100)await sb.storage.from(CF.bucket).remove(paths.slice(i,i+100))}catch(e){}
   log('purge','questions',{n:ids.length});S.lib.sel=new Set();HASH=null;await load();render();toast(t('purged'))}catch(x){toast(t('saveFail')+': '+(x.message||x))}}
 async function restoreIds(ids){try{await bulkUpdate(ids,{status:'published'});log('restore','questions',{n:ids.length});S.lib.sel=new Set();await load();render();toast(t('restored'))}catch(x){toast(t('saveFail')+': '+(x.message||x))}}
