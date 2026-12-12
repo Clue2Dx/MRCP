@@ -144,3 +144,5 @@ body.dark[data-skin=editorial]{--bg:#13100c;--sf:#1c1812;--tx:#f1e9dc;--mu:#a396
 body[data-skin=editorial] h1,body[data-skin=editorial] h2,body[data-skin=editorial] .brand,body[data-skin=editorial] .ovt b,body[data-skin=editorial] .bc b,body[data-skin=editorial] .dv b{font-family:"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Naskh Arabic","Geeza Pro",serif;letter-spacing:-.01em}
 body[data-skin=editorial] h3{letter-spacing:.12em}
 body[data-skin=editorial] .btn.p,body[data-skin=editorial] .btn.a{background:var(--ac);color:#fff;border:0}
+
+.dv.w{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:0;text-align:start}.dv.w .dic{margin:0;flex:none}.dv.w div{display:flex;flex-direction:column;gap:2px}
