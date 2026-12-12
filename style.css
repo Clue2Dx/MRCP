@@ -110,3 +110,7 @@ body{overflow:visible}
 body[data-page=practice] #abar{transition:transform .25s ease}
 body[data-page=practice].abhide #abar{transform:translateY(calc(100% + 24px))}
 }
+
+.dh{display:grid;place-items:center;width:44px;height:44px;flex:none;color:var(--mu);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:12px}
+.lrow.ordr{padding:6px}.lrow.drag{position:relative;z-index:6;box-shadow:var(--sh);border-color:var(--ac);background:var(--as);transition:none}
+.lhead.stk{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;align-items:center;gap:8px}.og{display:flex;gap:8px}.og .btn{padding:8px 14px}

@@ -73,7 +73,7 @@ const stat=L=>{const a=L.filter(q=>A[q.id]&&A[q.id].ok!=null),c=a.filter(q=>A[q.
 const base=()=>Q.filter(q=>q.part===S.part&&(S.src==='all'||q.source_id===S.src));
 const kindOf=(q,k)=>k==='all'||(k==='unanswered'&&!A[q.id])||(k==='wrong'&&A[q.id]&&A[q.id].ok===false)||(k==='marked'&&M.has(q.id));
 const letters=q=>'ABCDEFGH'.slice(0,q.n_options||5).split('');
-const IC={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',lib:'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',cog:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',flag:'M5 21V4h11l-1.5 4L16 12H5',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',chev:'M9 6l6 6-6 6',back:'M15 6l-6 6 6 6',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',up:'M12 16V4M7 9l5-5 5 5M4 20h16',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',moon:'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z',more:'M5 12h.01M12 12h.01M19 12h.01',menu:'M4 6h16M4 12h16M4 18h16',down:'M12 4v12M7 11l5 5 5-5M4 20h16'};
+const IC={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',lib:'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',cog:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',flag:'M5 21V4h11l-1.5 4L16 12H5',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',chev:'M9 6l6 6-6 6',mvup:'M6 15l6-6 6 6',mvdn:'M6 9l6 6 6-6',back:'M15 6l-6 6 6 6',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',up:'M12 16V4M7 9l5-5 5 5M4 20h16',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',moon:'M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z',more:'M5 12h.01M12 12h.01M19 12h.01',menu:'M4 6h16M4 12h16M4 18h16',down:'M12 4v12M7 11l5 5 5-5M4 20h16'};
 const ic=(n,s=20)=>`<svg width=${s} height=${s} viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.9 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="${IC[n]}"/></svg>`;
 const ring=(p,sz=84)=>{const r=sz/2-7,c=2*Math.PI*r;return`<svg width=${sz} height=${sz} viewBox="0 0 ${sz} ${sz}" class=ring><circle cx=${sz/2} cy=${sz/2} r=${r} fill=none stroke="var(--ln)" stroke-width=7 /><circle cx=${sz/2} cy=${sz/2} r=${r} fill=none stroke="var(--ac)" stroke-width=7 stroke-linecap=round stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x=50% y=50% text-anchor=middle dominant-baseline=central font-size=${sz/4.2} font-weight=700 fill="var(--tx)">${p}%</text></svg>`};
 const sig={};
@@ -248,10 +248,11 @@ function taxItems(k){const f=S.lib,q=(f.tq||'').trim().toLowerCase();let l=k==='
  return q?l.filter(x=>(k==='src'?label(x):k==='ch'?bn(x.branch_id)+' '+x.name:x.name).toLowerCase().includes(q)):l}
 function taxList(){const k=S.lib.tk||'src',l=taxItems(k);if(!l.length)return`<div class=em>${t('taxEmpty')}</div>`;
  const cm={};QA.forEach(q=>{if(q.status==='archived')return;[q.source_id,q.branch_id,q.chapter_id].forEach(i=>{if(i)cm[i]=(cm[i]||0)+1})});const qn=id=>(cm[id]||0)+' '+t('qs');
- return`<div class=lhead><span class=t>${l.length} · ${t({src:'sources',br:'branches',ch:'chapters'}[k])}</span></div>`+l.map(x=>{
+ return`<div class=lhead><span class=t>${l.length} · ${t({src:'sources',br:'branches',ch:'chapters'}[k])}</span></div>`+l.map((x,i)=>{
   const title=k==='src'?label(x):x.name,sub=k==='src'?qn(x.id):k==='br'?qn(x.id)+' · '+R.chapters.filter(c=>c.branch_id===x.id).length+' '+t('chapters'):bn(x.branch_id)+' · '+qn(x.id),
   def=(k==='src'&&x.id===S.dsrc)||(k==='br'&&x.id===S.dbr)?`<span class=chip>${t('default')}</span>`:'';
-  return`<div class=lrow><button class=lb data-a=${k==='br'?'taxdrill':'taxedit'} data-k=${k} data-v=${x.id}><b>${esc(title)}</b><small>${esc(sub)}</small></button>${def}<button class=ib data-a=taxedit data-k=${k} data-v=${x.id} aria-label="${t('taxRename')}">${ic('edit')}</button><button class="ib dn" data-a=taxdel data-k=${k} data-v=${x.id} aria-label="${t('del')}">${ic('trash')}</button></div>`}).join('')}
+  const mv=(k==='br'&&!(S.lib.tq||'').trim())?`<span class=mvg><button class=ib data-a=taxup data-k=br data-v=${x.id} ${i===0?'disabled':''} aria-label=up>${ic('mvup',18)}</button><button class=ib data-a=taxdn data-k=br data-v=${x.id} ${i===l.length-1?'disabled':''} aria-label=down>${ic('mvdn',18)}</button></span>`:'';
+  return`<div class=lrow>${mv}<button class=lb data-a=${k==='br'?'taxdrill':'taxedit'} data-k=${k} data-v=${x.id}><b>${esc(title)}</b><small>${esc(sub)}</small></button>${def}<button class=ib data-a=taxedit data-k=${k} data-v=${x.id} aria-label="${t('taxRename')}">${ic('edit')}</button><button class="ib dn" data-a=taxdel data-k=${k} data-v=${x.id} aria-label="${t('del')}">${ic('trash')}</button></div>`}).join('')}
 function vTax(){const f=S.lib,k=f.tk||'src';
  return`<div class=row2 style="margin-bottom:12px"><div class=seg>${[['src','sources'],['br','branches'],['ch','chapters']].map(([x,l])=>`<button class="${k===x?'on':''}" data-a=taxkind data-v=${x}>${t(l)}</button>`).join('')}</div><button class="btn a" data-a=taxnew>${ic('plus',18)} ${t('add')}</button></div>`
  +`<div class=srch>${ic('search',18)}<input type=search data-c=tq value="${esc(f.tq||'')}" placeholder="${t('taxSearch')}"></div>`
@@ -297,6 +298,10 @@ async function purgeTax(sel){const D=S.taxDel;if(!D)return;const L={src:D.source
 async function taxAct(a,k,id){
  if(a==='taxpurge')return purgeTax([{k,id}]);
  if(a==='taxpurgeall')return purgeTax(null);
+ if(a==='taxup'||a==='taxdn'){const arr=R.branches,i=arr.findIndex(x=>x.id===id),j=a==='taxup'?i-1:i+1;if(i<0||j<0||j>=arr.length)return;
+  [arr[i],arr[j]]=[arr[j],arr[i]];const ch=[];arr.forEach((x,n)=>{if(x.sort_order!==n+1){x.sort_order=n+1;ch.push(x)}});render();
+  const rs=await Promise.all(ch.map(x=>sb.from('branches').update({sort_order:x.sort_order}).eq('id',x.id)));const bad=rs.find(r=>r&&r.error);
+  if(bad)toast(t('saveFail')+': '+bad.error.message);else log('taxonomy-order','branches',{id});await load();return render()}
  if(a==='taxkind'){S.lib.tk=id;S.lib.tq='';return render()}
  if(a==='taxdrill'){S.lib.br=id;S.lib.tk='ch';S.lib.tq='';return render()}
  if(a==='taxnew')return openSheet({type:'tax',mode:'add',k:S.lib.tk||'src',br:S.lib.br||S.dbr||(R.branches[0]||{}).id});
