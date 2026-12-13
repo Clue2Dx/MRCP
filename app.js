@@ -17,7 +17,7 @@ ar:{study:'الدراسة',progress:'التقدم',library:'المكتبة',sett
 const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k,tf=(k,o)=>t(k).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
 /* ================= state ================= */
 let R={sources:[],branches:[],chapters:[]},Q=[],QA=[],A={},M=new Set(),ME={},cur={},QU=LS.get('queue2',[]),urlc={},hist={},qMap={},ACT=true,actLog=[],NOTES=LS.get('notes2',{});
-let S={lang:LS.get('lang')||((navigator.language||'').startsWith('ar')?'ar':'en'),theme:LS.get('theme2','auto'),skin:LS.get('skin','glass'),goal:20,zoom:+LS.get('zoom',100)||100,dpart:1,dsrc:'',dbr:'',pin:null,page:'study',part:1,src:'all',br:null,kind:'all',sess:LS.get('sess2',null),nav:false,rail:LS.get('rail',null)===null?innerWidth<1200:!!LS.get('rail',null),
+let S={lang:LS.get('lang')||((navigator.language||'').startsWith('ar')?'ar':'en'),theme:LS.get('theme2','auto'),skin:LS.get('skin','glass'),goal:20,zoom:+LS.get('zoom',100)||100,dpart:1,dsrc:'',dbr:'',pin:null,page:'study',part:1,src:'all',br:null,kind:'all',sess:LS.get('sess2',null),nav:false,rail:false===null?innerWidth<1200:!!LS.get('rail',null),
  lib:{tab:'q',q:'',src:'',br:'',ch:'',st:'',sel:new Set(),n:60,tt:'q',tk:'src',tq:''},sheet:null,dlg:null,prog:{tab:'wrong'}};
 const toast=m=>{const e=$('#toast');e.innerHTML=`<div class=tt>${esc(m)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>e.innerHTML='',3200)};
 const label=s=>s?s.name+(s.year?' '+s.year:''):'';
@@ -86,8 +86,8 @@ if(!navigator.onLine)return'';if(sig[path]){const u=await sig[path];if(u)return 
 async function hydrate(){const L=[...document.querySelectorAll('img[data-p]')];let k=0;const w=async()=>{for(;;){const el=L[k++];if(!el)return;try{const u=await img(el.dataset.p);el.decoding='async';if(u)el.src=u;else el.alt='…'}catch(_){el.alt='…'}}};await Promise.all([w(),w(),w(),w(),w(),w()])}
 /* ================= nav / shell ================= */
 const flip=n=>`<span class=flip>${ic(n)}</span>`;
-function navHtml(){const it=[['study','home'],['progress','chart'],['exam','timer'],['library','lib'],['settings','cog']];
-return`<button class="ni tog" data-a=navtoggle aria-label="Menu">${ic('menu',22)}</button><div class=brand>MRCP <span>Prep</span></div>`+it.map(([k,i])=>k==='exam'?`<button class="ni qt" data-a=examnew aria-label="${t('xExam')}"><span class=qi>${ic(i,22)}</span><span>${t('yTest')}</span></button>`:`<button class="ni ${S.page===k||(k==='study'&&S.page==='practice')?'on':''}" data-a=page data-v=${k}>${ic(i,22)}<span>${t(k)}</span></button>`).join('')+`<span class=sp></span><span class=sy id=sy></span>`}
+function navHtml(){const it=[['study','home'],['progress','chart'],['library','lib'],['settings','cog']];
+return`<div class=brand>MRCP <span>Prep</span></div>`+it.map(([k,i])=>`<button class="ni ${S.page===k||(k==='study'&&S.page==='practice')?'on':''}" data-a=page data-v=${k}>${ic(i,22)}<span>${t(k)}</span></button>`).join('')+`<span class=sp></span><span class=sy id=sy></span>`}
 const demoChip=()=>DEMO?`<span class=chip>${t('demoBanner')}</span>`:'';
 const ctl=()=>`<div class=ctl><div class=seg>${[1,2].map(p=>`<button class="${S.part===p?'on':''}" data-a=part data-v=${p}>${t('part')} ${p}</button>`).join('')}</div><select data-c=src aria-label="${t('source')}"><option value=all ${S.src==='all'?'selected':''}>${t('allSources')}</option>${srcs().map(s=>`<option value="${s.id}" ${S.src===s.id?'selected':''}>${esc(label(s))}</option>`).join('')}</select></div>`;
 const bar_=(p,c)=>`<div class=bar2><i style="width:${p}%;${c?'background:'+c:''}"></i></div>`;
