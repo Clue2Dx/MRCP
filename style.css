@@ -159,3 +159,8 @@ body #nav .ni.qt.on,body #nav .ni.qt:active{background:transparent}
 .sub{padding:2px 0 8px;margin-inline-start:4px;border-inline-start:2px solid var(--as)}.sub .rw{padding-inline-start:12px}
 .nrow{display:flex;align-items:center;gap:10px;text-align:start;width:100%}.nrow .lb{flex:1;min-width:0}.nrow p{margin:4px 0 0;font-size:13px;color:var(--mu);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ni2{display:grid;place-items:center;color:var(--ac);flex:none}
+
+/* ===== v4: aligned goal/progress cards, sidebar brand below the iPad status-bar blur ===== */
+.dash{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.dash .ovw{height:100%;box-sizing:border-box}
+@media(max-width:600px){.dash{grid-template-columns:1fr}}
+@media(min-width:900px){#nav{padding-top:calc(env(safe-area-inset-top,0px) + 40px)}}
