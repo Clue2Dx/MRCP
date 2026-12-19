@@ -164,3 +164,13 @@ body #nav .ni.qt.on,body #nav .ni.qt:active{background:transparent}
 .dash{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.dash .ovw{height:100%;box-sizing:border-box}
 @media(max-width:600px){.dash{grid-template-columns:1fr}}
 @media(min-width:900px){#nav{padding-top:calc(env(safe-area-inset-top,0px) + 40px)}}
+
+/* ===== v5: zoom (question/answer only), later-review, today list ===== */
+.qcard.zm{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.qcard.zm img.qi{width:calc(100% * var(--qz,1));max-width:none;margin-inline:auto}
+.zm2{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:12px 0 -4px}.zm2 .ib{width:38px;height:34px}
+.zv{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:12px;height:34px;padding:0 12px;font:inherit;font-weight:600;min-width:62px}
+.laterrow{margin:0 0 14px}
+.ovw.goalbtn{text-align:start;font:inherit;color:inherit;cursor:pointer}
+.tlist{display:flex;flex-direction:column;gap:6px;margin:10px 0;max-height:52vh;overflow:auto}
+input[type=number][data-c]{width:100%;border:1px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--tx);padding:12px;font:inherit}
