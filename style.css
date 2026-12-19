@@ -166,10 +166,6 @@ body #nav .ni.qt.on,body #nav .ni.qt:active{background:transparent}
 @media(min-width:900px){#nav{padding-top:calc(env(safe-area-inset-top,0px) + 40px)}}
 
 /* ===== v5: zoom (question/answer only), later-review, today list ===== */
-.qcard.zm{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
-.qcard.zm img.qi{width:calc(100% * var(--qz,1));max-width:none;margin-inline:auto}
-.zm2{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:12px 0 -4px}.zm2 .ib{width:38px;height:34px}
-.zv{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:12px;height:34px;padding:0 12px;font:inherit;font-weight:600;min-width:62px}
 .laterrow{margin:0 0 14px}
 .ovw.goalbtn{text-align:start;font:inherit;color:inherit;cursor:pointer}
 .tlist{display:flex;flex-direction:column;gap:6px;margin:10px 0;max-height:52vh;overflow:auto}
@@ -212,3 +208,18 @@ body[data-skin=calm] .pbar{background:var(--bg)}
 body[data-skin=calm] .seg{background:var(--tile)}body[data-skin=calm] .seg button{white-space:nowrap}body[data-skin=calm] .seg button.on{background:var(--sf);color:var(--tx);box-shadow:0 0 0 .5px var(--ln)}
 body[data-skin=calm] .ctl select{background-color:var(--tile);border:0}
 body[data-skin=calm] .bb{background:var(--tile)}
+
+/* ===== pinch-zoom only on question/answer pages ===== */
+html:not([data-zoomok="1"]),html:not([data-zoomok="1"]) body{touch-action:pan-x pan-y}
+html[data-zoomok="1"] #app,html[data-zoomok="1"] #abar,html[data-zoomok="1"] #abar *{touch-action:manipulation}
+html:not([data-zoomok="1"]) #nav,html:not([data-zoomok="1"]) #nav *,html:not([data-zoomok="1"]) #app{touch-action:pan-x pan-y}
+/* ===== Calm home: normal (larger) sizes ===== */
+body[data-skin=calm] h1{font-size:34px}
+body[data-skin=calm] .seg button{padding:11px 20px;font-size:16px}
+body[data-skin=calm] .ctl select{font-size:17px;padding:14px 16px}
+.card.cont.slim{padding:15px 18px;border-radius:18px;margin:14px 0 12px}.cont.slim small{font-size:13px}.cont.slim b{font-size:18px}.cont.slim span{font-size:14px}
+.pcard{padding:16px 18px;border-radius:18px;margin-bottom:12px}.pr1 b{font-size:18px}.pr1 span{font-size:16px}.pbar{height:7px;border-radius:4px;margin:11px 0 13px}.pbar i{border-radius:4px}.pr2{font-size:14.5px}
+.pact{gap:12px}.pact button{padding:16px 14px;border-radius:18px;font-size:16px;gap:10px}.pact button svg{width:24px;height:24px}
+.hs{margin:24px 0 4px;font-size:15px}
+.brow{padding:17px 0;font-size:18px;gap:12px}.bb{width:86px;height:6px;border-radius:3px}.bb i{border-radius:3px}.bct{width:76px;font-size:14.5px}
+body[data-skin=calm] #nav .ni svg{width:28px;height:28px}
