@@ -134,19 +134,6 @@ body{font-variant-numeric:tabular-nums}
 .skins{display:grid;grid-template-columns:1fr 1fr;gap:10px}.skin{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:12px;border-radius:16px;border:2px solid var(--ln);background:var(--sf);color:var(--tx)}.skin.on{border-color:var(--ac)}
 .skin .sw{display:flex}.skin .sw i{width:24px;height:24px;border-radius:50%;margin-inline-end:-7px;border:2px solid var(--sf)}.skin b{font-size:13px}
 
-/* ===== skin: Clinical Glass (flat, no blur/gradients) ===== */
-body[data-skin=glass]{--bg:#eef3fa;--sf:#ffffff;--tx:#0e1726;--mu:#6b778c;--ln:#e0e8f3;--ac:#0a84ff;--as:rgba(10,132,255,.1);--ok:#16a37f;--os:#dcf5ec;--no:#e5484d;--ns:#fde8e9;--am:#f5a524;--sh:0 1px 2px rgba(15,30,60,.05),0 10px 28px rgba(20,40,90,.07);--r:22px}
-body.dark[data-skin=glass]{--bg:#070b12;--sf:#121823;--tx:#eef2f8;--mu:#97a3b8;--ln:#222c3b;--ac:#5aa9ff;--as:rgba(90,169,255,.16);--ok:#4fd8ae;--os:#123a30;--no:#ff7a85;--ns:#3a1c24;--am:#ffc062;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.4)}
-body[data-skin=glass] .btn.p,body[data-skin=glass] .btn.a{background:linear-gradient(180deg,#34a0ff,#0a78ee);color:#fff;box-shadow:0 6px 16px rgba(10,132,255,.3);border:0}
-/* ===== skin: Editorial ===== */
-body[data-skin=editorial]{--bg:#f8f3ea;--sf:#fffcf6;--tx:#2a2118;--mu:#8a7b69;--ln:#e6dccb;--ac:#9a5a2c;--as:#f2e4d2;--ok:#4f7d5c;--os:#e4efe3;--no:#b5483d;--ns:#f7e1dc;--am:#c88a2a;--sh:0 1px 0 rgba(80,60,30,.04),0 6px 18px rgba(80,60,30,.06);--r:14px}
-body.dark[data-skin=editorial]{--bg:#13100c;--sf:#1c1812;--tx:#f1e9dc;--mu:#a39683;--ln:#2e271d;--ac:#e0a066;--as:#33281b;--ok:#8fc79c;--os:#1b2f21;--no:#ee8a7e;--ns:#3a201c;--am:#e8b45a;--sh:0 1px 0 rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35)}
-body[data-skin=editorial] h1,body[data-skin=editorial] h2,body[data-skin=editorial] .brand,body[data-skin=editorial] .ovt b,body[data-skin=editorial] .bc b,body[data-skin=editorial] .dv b{font-family:"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Naskh Arabic","Geeza Pro",serif;letter-spacing:-.01em}
-body[data-skin=editorial] h3{letter-spacing:.12em}
-body[data-skin=editorial] .btn.p,body[data-skin=editorial] .btn.a{background:var(--ac);color:#fff;border:0}
-
-.dv.w{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:0;text-align:start}.dv.w .dic{margin:0;flex:none}.dv.w div{display:flex;flex-direction:column;gap:2px}
-
 /* ===== v3: bottom bar, progress, notes ===== */
 @media(max-width:899px){#nav{padding:6px 8px calc(1px + env(safe-area-inset-bottom) * .25)}#nav .ni{padding:5px 4px}}
 .ni{position:relative}
@@ -223,3 +210,18 @@ body[data-skin=calm] .ctl select{font-size:17px;padding:14px 16px}
 .hs{margin:24px 0 4px;font-size:15px}
 .brow{padding:17px 0;font-size:18px;gap:12px}.bb{width:86px;height:6px;border-radius:3px}.bb i{border-radius:3px}.bct{width:76px;font-size:14.5px}
 body[data-skin=calm] #nav .ni svg{width:28px;height:28px}
+
+/* ===== natural sizes for Calm home (between compact and large) ===== */
+body[data-skin=calm] h1{font-size:30px}
+body[data-skin=calm] .seg button{padding:10px 18px;font-size:14.5px}
+body[data-skin=calm] .ctl select{font-size:16px;padding:12px 14px}
+.card.cont.slim{padding:14px 16px;border-radius:16px;margin:12px 0 10px}.cont.slim small{font-size:12px}.cont.slim b{font-size:16.5px}.cont.slim span{font-size:13px}
+.pcard{padding:14px 16px;border-radius:16px;margin-bottom:10px}.pr1 b{font-size:16.5px}.pr1 span{font-size:15px}.pbar{height:6px;margin:10px 0 12px}.pr2{font-size:13.5px}
+.pact{gap:10px}.pact button{padding:14px 12px;border-radius:16px;font-size:15px}.pact button svg{width:22px;height:22px}
+.hs{margin:20px 0 2px;font-size:14px}
+.brow{padding:14px 0;font-size:16.5px}.bb{width:76px;height:5px}.bct{width:70px;font-size:13.5px}
+body[data-skin=calm] #nav .ni svg{width:26px;height:26px}
+@media(max-width:600px){input,select,textarea{font-size:16px}}
+/* ===== lib filters + (...) menu ===== */
+.fg4.f3{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.pmenu{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}.pmr{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:14px;background:var(--tile,var(--as));color:var(--tx);font:inherit;font-size:16px;text-align:start}.pmr svg{color:var(--ac);flex:none}.pmr span{flex:1}.pmk{display:grid;place-items:center;color:var(--ac)}
