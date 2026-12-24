@@ -194,7 +194,7 @@ function shToday(){const l=todayList(),c=l.filter(q=>A[q.id].ok).length,w=l.filt
 
 /* ================= review = one shuffled test of today's mistakes + flagged ================= */
 const reviewIds=()=>{const k=dayK(),set=new Set(Object.keys(LATER()));Q.forEach(q=>{const a=A[q.id];if(a&&a.ok===false&&dk2(new Date(a.at))===k)set.add(q.id)});return[...set].filter(id=>qMap[id]&&qMap[id].correct_option)};
-function startReviewExam(){const l=shuf(reviewIds());if(!l.length)return toast(t('none'));const now=Date.now();S.sess={part:S.part,src:S.src,br:null,ch:'*',kind:'exam',title:t('xRev'),ids:l,idx:0,exam:{start:now,end:0,ans:{},stage:'run',review:true}};S.page='practice';savePos()}
+function startReviewExam(){const l=shuf(reviewIds());if(!l.length)return toast(t('none'));l.forEach(id=>cur[id]={sel:null});S.sess={part:S.part,src:S.src,br:null,ch:'*',kind:'later',title:t('xRev'),ids:l,idx:0};S.page='practice';savePos()}
 
 /* ================= Calm Focus home (compact, as in the approved mockup) ================= */
 function calmHome(st,b){const m=(ME.settings||{}).daily||{},td=m[dayK()]||0,g=S.goal||20,pc=Math.min(100,Math.round(td/g*100)),sk=streak(),rn=reviewIds().length,ids=sessIds(),has=ids.length&&S.sess.idx<ids.length;
