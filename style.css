@@ -225,3 +225,9 @@ body[data-skin=calm] #nav .ni svg{width:26px;height:26px}
 /* ===== lib filters + (...) menu ===== */
 .fg4.f3{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
 .pmenu{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}.pmr{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:14px;background:var(--tile,var(--as));color:var(--tx);font:inherit;font-size:16px;text-align:start}.pmr svg{color:var(--ac);flex:none}.pmr span{flex:1}.pmk{display:grid;place-items:center;color:var(--ac)}
+
+/* ===== v7: bar pinned to the bottom edge, per-day chart, input font ===== */
+@media(max-width:899px){#nav{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;order:0;box-shadow:none;padding:6px 8px calc(2px + env(safe-area-inset-bottom) * .22)}main{padding-bottom:calc(76px + env(safe-area-inset-bottom) * .22)}}
+.tb{flex-direction:column;justify-content:flex-end;align-items:stretch}.tb em{font-style:normal;font-size:10px;color:var(--mu);text-align:center;margin-bottom:2px}
+.pmr b{font-weight:600;color:var(--mu)}
+@media(pointer:coarse){input,select,textarea{font-size:calc(16px / var(--pz,1))!important}}
