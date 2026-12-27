@@ -260,4 +260,4 @@ body[data-skin=calm] #nav .ni svg{width:26px;height:26px}
 /* ===== v9: (...) icon, highlighted state, options never hidden behind the bar ===== */
 path[d^="M2.7 12a2.3"]{fill:currentColor;stroke:none}
 .ib.has{background:var(--as);color:var(--ac);border-color:transparent}.ib.has svg{color:var(--ac)}
-body[data-page=practice] main{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+body[data-page=practice] main{padding-bottom:var(--abh,100px)}
