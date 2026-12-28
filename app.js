@@ -203,7 +203,7 @@ function calmHome(st,b){const ms=mstat(b);const m=(ME.settings||{}).daily||{},td
  if(has)h+=`<button class="card cont slim" data-a=resume><div><small>${t('cont')}</small><b>${esc(sessTitle())}</b><span>${t('question')} ${S.sess.idx+1} / ${ids.length}</span></div>${flip('chev')}</button>`;
  h+=`<button class=pcard data-a=today><div class=pr1><b>${t('xGoal')}</b><span>${td} / ${g} · <i class=fl2>${ic('flame',14)}</i> ${sk}</span></div><div class=pbar><i style="width:${pc}%"></i></div><div class=pr2><span>${t('yMastered')} <b>${ms.mp}%</b></span><span>${t('yFirst')} <b>${ms.fp==null?'—':ms.fp+'%'}</b></span><span class=end>${ms.seen} / ${ms.tot}</span></div></button>`;
  h+=`<div class="pact two"><button data-a=examnew>${ic('timer',20)}<span>${t('xExam')}</span></button><button class=rv data-a=laterstart>${ic('repeat',20)}<span>${t('xRev')} · ${rn}</span></button></div><p class=hs>${t('branches')}</p><div class=blist>`;
- R.branches.forEach(br=>{const l=b.filter(q=>q.branch_id===br.id);if(!l.length)return;const s2=mstat(l);h+=`<button class=brow data-a=br data-v=${br.id}><span class=bnm>${esc(br.name)}</span>${stackBar(s2)}<span class=bct>${s2.mp}%</span></button>`});
+ R.branches.forEach(br=>{const l=b.filter(q=>q.branch_id===br.id);if(!l.length)return;const s2=mstat(l);h+=`<button class=brow data-a=br data-v=${br.id}><span class=bnm>${esc(br.name)}<small class=bsub>${s2.seen} / ${s2.tot}</small></span>${stackBar(s2)}<span class=bct>${s2.mp}%</span></button>`});
  return h+'</div>'}
 /* pinch-zoom only on the question/answer pages */
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>{if(S.page!=='practice')e.preventDefault()},{passive:false}));
@@ -240,7 +240,7 @@ function mstat(L){ensureHS();let m=0,l=0,f=0,seen=0;L.forEach(q=>{if(!q.correct_
 const stackBar=(s,w)=>`<span class=bb${w?` style="width:${w}px"`:''}><i class=m style="width:${s.mp}%"></i><i class=l style="width:${s.lp}%"></i></span>`;
 
 /* ================= v11: version, pacing, answer changes, notes panel/notebook ================= */
-const APP_V=53;
+const APP_V=54;
 function tmTick(ex,id){ex.tm=ex.tm||{};const n=Date.now();if(ex.ts&&ex.ci)ex.tm[ex.ci]=(ex.tm[ex.ci]||0)+(n-ex.ts);ex.ts=n;ex.ci=id}
 const mmss=sec=>Math.floor(sec/60)+':'+String(Math.round(sec%60)).padStart(2,'0').replace(/^60$/,'59');
 function logChange(q,first,fin){const st=(ME.settings=ME.settings||{}),c=st.chg=st.chg||{c2i:0,i2c:0,i2i:0},fo=first===q.correct_option,lo=fin===q.correct_option;if(fo&&!lo)c.c2i++;else if(!fo&&lo)c.i2c++;else if(!fo&&!lo)c.i2i++;saveSetSoon()}
