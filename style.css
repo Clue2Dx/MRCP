@@ -290,3 +290,9 @@ body[data-page=practice] main>.npanel{margin:0;max-width:none}
 body.np main{padding-inline-end:380px}}
 
 .brow .bnm{display:flex;flex-direction:column;gap:1px;white-space:normal}.bsub{font-size:12px;color:var(--mu);font-weight:400}
+
+/* ===== v12: colored dots, review readiness ===== */
+.dots3 circle{fill:var(--mu);opacity:.55;transform-box:fill-box;transform-origin:center;transition:fill .2s,transform .2s,opacity .2s}
+.dots3 circle.on{fill:var(--ac);opacity:1;transform:scale(1.25)}
+.rvall.off{opacity:.55}
+.rvt .rdy{color:var(--ok);font-weight:600}.rvt .wt{color:var(--mu)}
